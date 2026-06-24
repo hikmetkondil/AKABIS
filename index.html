@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="initial-scale=1,user-scalable=no,maximum-scale=1,width=device-width">
+        <meta name="mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <link rel="stylesheet" href="./resources/ol.css">
+        <link rel="stylesheet" href="resources/fontawesome-all.min.css">
+        <link rel="stylesheet" type="text/css" href="resources/horsey.min.css">
+        <link rel="stylesheet" type="text/css" href="resources/ol-search-layer.min.css">
+        <link href="resources/photon-geocoder-autocomplete.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="./resources/ol-layerswitcher.css">
+        <link rel="stylesheet" href="./resources/qgis2web.css">
+        <style>
+        html, body {
+            background-color: #ffffff;
+        }
+        .ol-control > * {
+            background-color: #f8f8f8!important;
+            color: #444444!important;
+            border-radius: 0px;
+        }
+        .ol-attribution a, .gcd-gl-input::placeholder, .search-layer-input-search::placeholder {
+            color: #444444!important;
+        }
+        .search-layer-input-search {
+            background-color: #f8f8f8!important;
+        }
+        .ol-control > *:focus, .ol-control >*:hover {
+            background-color: rgba(248, 248, 248, 0.7)!important;
+        } 
+        .ol-control {
+            background-color: rgba(255,255,255,.4) !important;
+            padding: 2px !important;
+        } 
+
+        /* AKABIS sabit logo - sağ üst, küçük, aramayı kapatmaz */
+        #akabis-logo {
+            position: absolute;
+            top: 10px;
+            right: 12px;
+            left: auto;
+            z-index: 9999;
+            width: 112px;
+            background: rgba(255,255,255,0.22);
+            border: 1px solid rgba(255,255,255,0.35);
+            border-radius: 10px;
+            padding: 3px 4px 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.14);
+            text-align: center;
+            pointer-events: none;
+        }
+        #akabis-logo img { width: 100px; height: auto; display:block; margin:0 auto 1px; }
+        .akabis-logo-sub { font-family: Arial, Helvetica, sans-serif; font-weight:900; color:#0d4f84; font-size:7.5px; line-height:1.05; text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff; }
+        .akabis-logo-sub.small { font-size:7px; margin-top:1px; }
+
+        /* Eski güzel kimlik kartı stili - biraz kompakt */
+        .ol-popup { border-radius: 14px !important; padding: 12px !important; max-width: 300px !important; }
+        .ol-popup ul { list-style: none; padding: 0; margin: 0; }
+        .ol-popup li { margin: 0 !important; }
+        .ol-popup table { border-collapse: collapse; width: 100%; }
+        #popup-content>ul>li>a { display:none !important; }
+        .akabis-card { min-width: 214px; max-width: 270px; border:1px solid #d7e4ef; border-radius:13px; overflow:hidden; background:#fff; font-family:Arial, Helvetica, sans-serif; box-shadow:0 2px 8px rgba(0,0,0,.10); }
+        .akabis-card-head { background:#0d4f84; color:#fff; font-weight:900; text-align:center; padding:10px 12px; font-size:17px; letter-spacing:.25px; text-transform:uppercase; }
+        .akabis-card-body { padding:10px 13px; }
+        .akabis-row { display:grid; grid-template-columns: 70px 1fr; gap:9px; align-items:start; padding:6px 0; border-bottom:1px solid #e7edf3; }
+        .akabis-row:last-child { border-bottom:none; }
+        .akabis-label { color:#607086; font-weight:800; font-size:12px; }
+        .akabis-value { color:#152b43; font-weight:900; font-size:13px; text-align:right; line-height:1.15; }
+        .akabis-simple { min-width: 145px; max-width: 190px; }
+        .akabis-simple .akabis-card-head { font-size:15px; padding:10px 11px; }
+        .akabis-simple .akabis-card-body { display:none; }
+
+        /* Arama butonu / kutusu */
+        .search-layer.ol-control { z-index:9998!important; background: rgba(255,255,255,0.94)!important; border-radius: 10px!important; padding: 4px!important; box-shadow:0 2px 8px rgba(0,0,0,.22); }
+        .search-layer button { background:#0d4f84!important; color:white!important; border-radius:8px!important; width:32px!important; height:32px!important; }
+        .search-layer-input-search { height:32px!important; min-width:190px!important; border:2px solid #0d4f84!important; border-radius:8px!important; padding:0 10px!important; font-weight:700!important; color:#0d4f84!important; background:white!important; }
+        @media (max-width: 650px) { #akabis-logo { width:98px; right:8px; left:auto; top:8px; padding:2px 3px 3px; } #akabis-logo img{width:88px;} .akabis-logo-sub{font-size:6.5px;} .akabis-logo-sub.small{font-size:6px;} .akabis-card{min-width:205px;} }
+
+        </style>
+
+        <style>
+        html, body, #map {
+            width: 100%;
+            height: 100%;
+            padding: 0;
+            margin: 0;
+        }
+        </style>
+        <title></title>
+    </head>
+    <body>
+        <div id="map">
+            <div id="akabis-logo"><img src="images/akabis_logo.png" alt="AKABİS"><div class="akabis-logo-sub">Aliağa Kırsal Bilgi Sistemi</div><div class="akabis-logo-sub small">Muhtarlık İşleri Müdürlüğü</div></div>
+            <div id="popup" class="ol-popup">
+                <a href="#" id="popup-closer" class="ol-popup-closer"></a>
+                <div id="popup-content"></div>
+            </div>
+        </div>
+        <script src="resources/qgis2web_expressions.js"></script>
+        <script src="./resources/functions.js"></script>
+        <script src="./resources/ol.js"></script>
+        <script src="resources/horsey.min.js"></script>
+        <script src="resources/ol-search-layer.js"></script>
+        <script src="./resources/ol-layerswitcher.js"></script>
+        <script src="resources/photon-geocoder-autocomplete.min.js"></script>
+        <script src="resources/olms.js"></script>
+        <script src="layers/LCESINIR_1.js"></script><script src="layers/AKABISakbis_kml__mahalle_sinirlari_2.js"></script><script src="layers/SALIKOCAI_3.js"></script><script src="layers/yol_ayrilmisyol_alanlari_turef_4.js"></script><script src="layers/SPORALANI_5.js"></script><script src="layers/OYUNPARKIVEYELALAN_6.js"></script><script src="layers/SOSYALTESSALANI_7.js"></script><script src="layers/OKULBNASI_8.js"></script><script src="layers/MEZARLIK_9.js"></script><script src="layers/CAM_10.js"></script><script src="layers/MUHTARLIKBNALARI_11.js"></script><script src="layers/aliaga_parseltmparseller__parseller_12.js"></script><script src="layers/SAHL_13.js"></script>
+        <script src="styles/LCESINIR_1_style.js"></script><script src="styles/AKABISakbis_kml__mahalle_sinirlari_2_style.js"></script><script src="styles/SALIKOCAI_3_style.js"></script><script src="styles/yol_ayrilmisyol_alanlari_turef_4_style.js"></script><script src="styles/SPORALANI_5_style.js"></script><script src="styles/OYUNPARKIVEYELALAN_6_style.js"></script><script src="styles/SOSYALTESSALANI_7_style.js"></script><script src="styles/OKULBNASI_8_style.js"></script><script src="styles/MEZARLIK_9_style.js"></script><script src="styles/CAM_10_style.js"></script><script src="styles/MUHTARLIKBNALARI_11_style.js"></script><script src="styles/aliaga_parseltmparseller__parseller_12_style.js"></script><script src="styles/SAHL_13_style.js"></script>
+        <script src="./layers/layers.js" type="text/javascript"></script> 
+        <script src="./resources/Autolinker.min.js"></script>
+        <script src="./resources/qgis2web.js"></script>        
+    </body>
+</html>

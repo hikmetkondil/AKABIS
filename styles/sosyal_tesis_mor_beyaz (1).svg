@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+
+  <!-- Dikdörtgen çerçeve -->
+  <rect x="8" y="8" width="84" height="84" rx="8"
+        fill="white" stroke="#7b2cbf" stroke-width="3"/>
+
+  <!-- Bina -->
+  <rect x="24" y="38" width="52" height="34"
+        fill="#9d4edd" stroke="#7b2cbf" stroke-width="2"/>
+
+  <!-- Çatı -->
+  <polygon points="20,40 50,22 80,40"
+           fill="#7b2cbf"/>
+
+  <!-- Kapı -->
+  <rect x="44" y="54" width="12" height="18"
+        fill="white"/>
+
+  <!-- Pencereler -->
+  <rect x="30" y="46" width="8" height="8" fill="white"/>
+  <rect x="62" y="46" width="8" height="8" fill="white"/>
+  <rect x="30" y="58" width="8" height="8" fill="white"/>
+  <rect x="62" y="58" width="8" height="8" fill="white"/>
+
+  <!-- İnsan figürleri -->
+  <circle cx="42" cy="28" r="4" fill="#7b2cbf"/>
+  <circle cx="58" cy="28" r="4" fill="#7b2cbf"/>
+  <line x1="42" y1="32" x2="42" y2="38" stroke="#7b2cbf" stroke-width="2"/>
+  <line x1="58" y1="32" x2="58" y2="38" stroke="#7b2cbf" stroke-width="2"/>
+  <line x1="42" y1="35" x2="58" y2="35" stroke="#7b2cbf" stroke-width="2"/>
+
+</svg>

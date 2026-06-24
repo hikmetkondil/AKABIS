@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+
+  <!-- Dikdörtgen çerçeve -->
+  <rect x="8" y="8" width="84" height="84" rx="8"
+        fill="white" stroke="#1565c0" stroke-width="3"/>
+
+  <!-- Okul binası -->
+  <rect x="22" y="35" width="56" height="40"
+        fill="#42a5f5" stroke="#1565c0" stroke-width="2"/>
+
+  <!-- Çatı -->
+  <polygon points="18,35 50,18 82,35"
+           fill="#1565c0"/>
+
+  <!-- Kapı -->
+  <rect x="44" y="55" width="12" height="20"
+        fill="white"/>
+
+  <!-- Pencereler -->
+  <rect x="28" y="42" width="8" height="8" fill="white"/>
+  <rect x="42" y="42" width="8" height="8" fill="white"/>
+  <rect x="56" y="42" width="8" height="8" fill="white"/>
+  <rect x="70" y="42" width="8" height="8" fill="white"/>
+
+  <!-- Kitap simgesi -->
+  <rect x="38" y="22" width="10" height="8" fill="white"/>
+  <rect x="52" y="22" width="10" height="8" fill="white"/>
+  <line x1="50" y1="22" x2="50" y2="30" stroke="#1565c0" stroke-width="1.5"/>
+
+</svg>
